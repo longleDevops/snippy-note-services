@@ -1,8 +1,12 @@
 package com.snippy.note.services;
 
-import com.snippy.note.dto.NoteRequest;
+import com.snippy.note.request.DeleteNoteRequest;
+import com.snippy.note.request.SaveNoteRequest;
+import com.snippy.note.response.DeleteNoteResponse;
+import com.snippy.note.response.SaveNoteResponse;
 import com.snippy.note.model.Note;
 import com.snippy.note.repositories.NoteRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,13 +24,27 @@ public class NoteService {
         return noteRepository.findAll();
     }
 
-    public Note saveNote(NoteRequest request) {
+    public SaveNoteResponse saveNote(SaveNoteRequest request) {
         Note note = Note
                 .builder()
                 .title(request.getTitle())
                 .content(request.getContent())
                 .build();
 
-        return noteRepository.save(note);
+        Note response = noteRepository.save(note);
+        return SaveNoteResponse
+                .builder()
+                .id(response.getId())
+                .title(response.getTitle())
+                .content(response.getContent())
+                .build();
+    }
+
+    public DeleteNoteResponse deleteNote(DeleteNoteRequest request) {
+        int rows = noteRepository.deleteNoteByIdReturnCount(request.getId());
+        return DeleteNoteResponse
+                .builder()
+                .count(rows)
+                .build();
     }
 }
