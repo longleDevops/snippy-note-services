@@ -9,5 +9,4 @@ public class SaveNoteResponse {
     private Long id;
     private String title;
     private String content;
-
 }
