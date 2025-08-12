@@ -6,37 +6,23 @@
 
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>com.snippy</groupId>
+	<parent>
+		<groupId>com.snippy</groupId>
+		<artifactId>snippy-parent</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+	</parent>
+
 	<artifactId>snippy-note-services</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>snippy-note-service</name>
 	<description>Snippy Note Service - Microservice for managing notes</description>
+
 	<modules>
 		<module>snippy-note-services-model</module>
 		<module>snippy-note-services-service</module>
 	</modules>
-
-	<properties>
-		<java.version>11</java.version>
-		<spring.boot.version>2.7.18</spring.boot.version>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
-
-	<!--having dependency management will make submodules to import to use without declaring the version-->
-	<dependencyManagement>
-		<dependencies>
-			<!-- Import Spring Boot's dependency versions -->
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-dependencies</artifactId>
-				<version>${spring.boot.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
 
 	<dependencies>
 		<!-- Spring Boot Web -->
@@ -57,24 +43,14 @@
 			<artifactId>flyway-core</artifactId>
 		</dependency>
 
-		<!-- Database driver: choose one -->
-		<!-- PostgreSQL -->
+		<!-- Database driver -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- MySQL (comment Postgres if using MySQL) -->
-		<!--
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-        -->
-
-		<!-- Lombok (optional) -->
+		<!-- Lombok -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -95,13 +71,11 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-				<version>${spring.boot.version}</version>
 			</plugin>
 
 			<!-- Compiler plugin -->
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>
 				<configuration>
 					<source>${java.version}</source>
 					<target>${java.version}</target>
@@ -109,4 +83,24 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<!-- REPOSITORIES used to DOWNLOAD paren dependencies -->
+	<repositories>
+		<repository>
+			<id>gitlab-maven</id>
+			<url>https://gitlab.com/api/v4/projects/71693110/packages/maven</url>
+		</repository>
+	</repositories>
+
+	<!-- DISTRIBUTION MANAGEMENT used to PUBLISH this artifact (snippy-core) -->
+	<distributionManagement>
+		<repository>
+			<id>gitlab-maven</id>
+			<url>https://gitlab.com/api/v4/projects/71205573/packages/maven</url>
+		</repository>
+		<snapshotRepository>
+			<id>gitlab-maven</id>
+			<url>https://gitlab.com/api/v4/projects/71205573/packages/maven</url>
+		</snapshotRepository>
+	</distributionManagement>
 </project>

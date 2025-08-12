@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.snippy</groupId>
         <artifactId>snippy-note-services</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>1.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>snippy-note-services-service</artifactId>
@@ -14,8 +14,7 @@
         <dependency>
             <groupId>com.snippy</groupId>
             <artifactId>snippy-note-services-model</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
+            <version>${project.version}</version>
         </dependency>
     </dependencies>
 
