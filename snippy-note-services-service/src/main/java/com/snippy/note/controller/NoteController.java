@@ -108,7 +108,7 @@ public class NoteController implements BaseController<Note, Long, SaveNoteReques
             
             if (response.getCount() == 1) {
                 log.info("Successfully deleted note with ID: {}", id);
-                return ResponseBuilder.noContent();
+                return ResponseBuilder.success("Note deleted successfully");
             } else if (response.getCount() == 0) {
                 log.warn("Note not found for deletion with ID: {}", id);
                 return ResponseBuilder.notFound("Note not found");

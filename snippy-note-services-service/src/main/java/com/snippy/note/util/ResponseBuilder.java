@@ -22,7 +22,7 @@ public final class ResponseBuilder {
     }
     
     public static ResponseEntity<ApiResponse<String>> noContent() {
-        return ResponseEntity.status(HttpStatus.NO_CONTENT)
+        return ResponseEntity.status(HttpStatus.OK)
                 .body(ApiResponse.success("Resource deleted successfully"));
     }
     
