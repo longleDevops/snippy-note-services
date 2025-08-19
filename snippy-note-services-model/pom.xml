@@ -10,5 +10,6 @@
     </parent>
 
     <artifactId>snippy-note-services-model</artifactId>
+    <packaging>jar</packaging>
 
 </project>
