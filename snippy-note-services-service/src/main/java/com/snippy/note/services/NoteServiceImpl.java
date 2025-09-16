@@ -33,8 +33,7 @@ public class NoteServiceImpl implements NoteService {
 
     @Override
     public SaveNoteResponse saveNote(SaveNoteRequest request) {
-        Note note = Note
-                .builder()
+        Note note = Note.builder()
                 .title(request.getTitle())
                 .content(request.getContent())
                 .build();
