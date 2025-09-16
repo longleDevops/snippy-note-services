@@ -1,8 +1,9 @@
 spring:
   datasource:
-    url: jdbc:postgresql://aws-1-us-east-1.pooler.supabase.com:5432/postgres
-    username: postgres.xbcmmqzvrbtndgsqgqky
-    password: Lethienlong2001
+    url: jdbc:postgresql://ep-still-butterfly-af2oj59h-pooler.c-2.us-west-2.aws.neon.tech:5432/neondb?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_D4XNmp6vFzIO
+    driver-class-name: org.postgresql.Driver
 
   jpa:
     properties:
