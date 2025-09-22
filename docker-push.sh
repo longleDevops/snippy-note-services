@@ -16,7 +16,4 @@ docker buildx build \
   -t quay.io/lelongdinh2015/snippy-note-services:$TAG \
   --push .
 
-echo "Pushing image to Docker Hub..."
-docker push quay.io/$DOCKER_USERNAME/$IMAGE_NAME:$TAG
-
 echo "✅ Image pushed successfully!"

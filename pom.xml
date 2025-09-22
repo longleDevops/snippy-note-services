@@ -8,7 +8,7 @@
 
 	<parent>
 		<groupId>com.snippy</groupId>
-		<artifactId>snippy-parent</artifactId>
+		<artifactId>snippy-core</artifactId>
 		<version>1.0.0-SNAPSHOT</version>
 	</parent>
 
@@ -65,24 +65,11 @@
 		</dependency>
 	</dependencies>
 
-	<build>
-		<plugins>
-			<!-- Compiler plugin -->
-			<plugin>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
-
 	<!-- REPOSITORIES used to DOWNLOAD paren dependencies -->
 	<repositories>
 		<repository>
 			<id>gitlab-maven</id>
-			<url>https://gitlab.com/api/v4/projects/71693110/packages/maven</url>
+			<url>https://gitlab.com/api/v4/projects/71226212/packages/maven</url>
 		</repository>
 	</repositories>
 

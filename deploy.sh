@@ -7,4 +7,5 @@ if [ -n "$PID" ]; then
 fi
 
 cd snippy-note-services-service
+echo "JAVA VERSION" && java -version
 mvn spring-boot:run
