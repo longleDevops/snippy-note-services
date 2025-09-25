@@ -1,6 +1,7 @@
 package com.snippy.note.config;
 
 import org.slf4j.MDC;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -17,9 +18,9 @@ public class TransactionIdFilter extends OncePerRequestFilter {
     private static final String MDC_KEY = "txid";
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain chain) throws IOException, javax.servlet.ServletException {
+    protected void doFilterInternal(@NonNull HttpServletRequest request,
+                                    @NonNull HttpServletResponse response,
+                                    @NonNull FilterChain chain) throws IOException, javax.servlet.ServletException {
 
         String txid = request.getHeader(HEADER);
         if (txid == null || txid.isBlank()) {
