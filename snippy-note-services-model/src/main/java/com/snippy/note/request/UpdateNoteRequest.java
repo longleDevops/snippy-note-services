@@ -1,9 +1,15 @@
 package com.snippy.note.request;
 
-import lombok.Data;
+import com.snippy.common.request.BaseRequest;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
-@Data
-public class UpdateNoteRequest {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+public class UpdateNoteRequest extends BaseRequest {
     private String title;
     private String content;
 }

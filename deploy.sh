@@ -10,6 +10,7 @@ if [ -n "$PID" ]; then
     kill -9 $PID
 fi
 
+mvn clean install
 cd snippy-note-services-service || exit 1
 
 echo "JAVA VERSION" && java -version

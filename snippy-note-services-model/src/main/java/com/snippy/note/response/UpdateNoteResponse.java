@@ -1,11 +1,15 @@
 package com.snippy.note.response;
 
-import lombok.Builder;
-import lombok.Data;
+import com.snippy.common.response.BaseResponse;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
-@Data
-@Builder
-public class UpdateNoteResponse {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+public class UpdateNoteResponse extends BaseResponse {
     private Long id;
     private String title;
     private String content;
